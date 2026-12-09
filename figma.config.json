@@ -1,0 +1,10 @@
+{
+  "codeConnect": {
+    "include": ["templates/**/*.figma.ts"],
+    "label": "ImGui C++",
+    "language": "cpp",
+    "documentUrlSubstitutions": {
+      "<NAUTILIS_FILE>": "https://www.figma.com/design/PVKqUZDIqF7J8lKnswJ4mF/nautilis"
+    }
+  }
+}
