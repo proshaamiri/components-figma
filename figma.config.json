@@ -4,7 +4,8 @@
     "label": "ImGui C++",
     "language": "cpp",
     "documentUrlSubstitutions": {
-      "<NAUTILIS_FILE>": "https://www.figma.com/design/PVKqUZDIqF7J8lKnswJ4mF/nautilis"
+      "<NAUTILIS_FILE>": "https://www.figma.com/design/PVKqUZDIqF7J8lKnswJ4mF/nautilis",
+      "<NAVIGATION_FILE>": "https://www.figma.com/design/vFqdS4YW6ukTJ8Rb0A0UOq/Navigation"
     }
   }
 }

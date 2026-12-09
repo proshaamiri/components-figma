@@ -1,10 +1,16 @@
 # components-figma
 
-Figma → code tooling for the **nautilis** Figma design system
-([file](https://www.figma.com/design/PVKqUZDIqF7J8lKnswJ4mF/nautilis)), extracted from DVCode's
-`Common/Figma/`. Figma stays the source of truth for the DV ImGui components and tokens used by
-DarkVision's desktop apps (Nautilis and others); this repo holds the mapping and generation tooling
-that turns it into code, kept separate from the DVCode monorepo it targets.
+Figma → code tooling for DV ImGui, covering two Figma files:
+
+- **nautilis** ([file](https://www.figma.com/design/PVKqUZDIqF7J8lKnswJ4mF/nautilis)) — the design
+  system itself: Foundations (tokens) and Components (shipped, already-in-code widgets).
+- **Navigation** ([file](https://www.figma.com/design/vFqdS4YW6ukTJ8Rb0A0UOq/Navigation)) — the
+  menu/nav-bar redesign proposal (TSI-2192), on its own **Proposals** page.
+
+Extracted from DVCode's `Common/Figma/`. Figma stays the source of truth for the DV ImGui
+components and tokens used by DarkVision's desktop apps (Nautilis and others); this repo holds the
+mapping and generation tooling that turns it into code, kept separate from the DVCode monorepo it
+targets.
 
 This is a snapshot, not a live sync: it doesn't track DVCode's history, and the two aren't
 auto-synced. Pull changes over by hand when either side moves.
@@ -17,6 +23,8 @@ auto-synced. Pull changes over by hand when either side moves.
   points at where that helper actually lives in DVCode (e.g.
   `Common/Src/dv/libs/render/detail/ImGuiDv.h`); that's a pointer back into DVCode for reference, not
   something this repo contains.
+- **`templates/proposals/*.figma.ts`** — the Navigation file's Proposals page (TSI-2192): mostly
+  *not yet in code*, see [Proposals](#proposals-navigation-file-tsi-2192) below.
 - **`tokens/tokens.json`** — an export of the nautilis file's Foundations page (Palette, Theme,
   Typography collections).
 - **`scripts/generate_tokens.py`** — turns `tokens.json` into a generated C++ header
@@ -68,6 +76,36 @@ npx @figma/code-connect@latest connect publish --config figma.config.json --toke
 3. Use property names exactly as Figma shows them; they are case-sensitive.
 4. If the mapped helper lives in DVCode, carry the change over there too (same PR or a linked one) —
    this repo and DVCode aren't auto-synced.
+
+## Proposals (Navigation file, TSI-2192)
+
+The Navigation file's **Proposals** page
+([page](https://www.figma.com/design/vFqdS4YW6ukTJ8Rb0A0UOq/Navigation?node-id=2025-1369)) is a
+menu/nav-bar consistency redesign: today's code renders the currently-open top-level menu item with
+the same color as the bar background (invisible), icon columns aren't aligned the same way from one
+menu to the next, and a few items are scattered across the wrong menu. `templates/proposals/`
+covers it the same way `templates/` covers the shipped components — one `.figma.ts` per Figma
+component — but almost none of this is in Nautilis yet. Status, per file:
+
+| Template | Status | Where |
+|---|---|---|
+| `MenuBarItem.figma.ts` | **Prototype**, verified running | `figmaplayground/ProposalMainMenuBar.cpp` |
+| `MenuItem.figma.ts` | **Prototype**, verified running | `figmaplayground/ProposalPanelsMenu.cpp` |
+| `MainMenuBar.figma.ts` | **Prototype**, verified running (Panels item only; the other six menus are placeholders) | `figmaplayground/ProposalMainMenuBar.cpp` |
+| `NavBar.figma.ts` | **Prototype**, verified running (static sample data, no real workspace) | `figmaplayground/ProposalNavBar.cpp` |
+| `Chip.figma.ts` | Workflow **prototyped**; Locked/Retry **design-only** | `figmaplayground/ProposalNavBar.cpp` |
+| `MenuPopup.figma.ts` | Panels **prototyped**; File/Inspection/Data/View/Admin/Help/Open Panel **design-only** | `figmaplayground/ProposalPanelsMenu.cpp` |
+| `SubMenuPopup.figma.ts` | **Design-only**, no code yet | — |
+
+"Prototype, verified running" means built, launched, and screenshotted against the real Nautilis
+theme on DVCode's `components-figma` branch
+(`Ili/Src/dv/apps/desktop/figmaplayground/`) — a standalone test app, not Nautilis itself. Nothing
+here has been merged into `Ili/Src/dv/apps/desktop/nautilis/`.
+
+**Parked, not a template:** `Proposal/UnitToggle` — the component description marks it parked as of
+2026-11-06: unit switching turned out to be rare enough that it lives in View → Distance Unit
+(Ctrl+U / Shift+U) instead of a navbar control. Kept in the Figma file as an alternative in case
+that decision changes.
 
 ## Tokens
 
