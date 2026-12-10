@@ -1,5 +1,10 @@
 # components-figma
 
+**[Live demo](https://proshaamiri.github.io/components-figma/)** -- the real, unmodified
+`ImGuiDv.cpp` widget helpers and the full 16-component gallery, compiled to WebAssembly and running
+in the browser (Emscripten + SDL2 + OpenGL ES, same idea as
+[pthom's imgui_explorer](https://pthom.github.io/imgui_explorer/)). See `docs/` for the build.
+
 Figma → code tooling for DV ImGui, covering two Figma files:
 
 - **nautilis** ([file](https://www.figma.com/design/PVKqUZDIqF7J8lKnswJ4mF/nautilis)) — the design
